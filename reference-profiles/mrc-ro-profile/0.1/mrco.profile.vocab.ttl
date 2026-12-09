@@ -1,0 +1,27 @@
+@prefix : <https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/vocab#> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix mrcprof: <https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/> .
+@prefix schema: <http://schema.org/> .
+
+mrcprof:vocab a owl:Ontology ;
+    rdfs:label "MRCO profile vocabulary"@en ;
+    owl:versionIRI mrcprof:0.1\/vocab ;
+    owl:versionInfo "0.1" .
+
+:hasClosureGraph a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:isDefinedBy <https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/vocab> ;
+    rdfs:label "has closure graph"@en ;
+    skos:prefLabel "has closure graph"@en ;
+    skos:definition """Links a crate's root data entity to the file that
+        contains its closure graph: the RDF file holding all resources of the
+        namespace https://infra.mrc.vliz.be/ referenced by the crate."""@en ;
+    skos:scopeNote """A crate MAY contain at most one closure graph, so this
+        property MUST NOT occur more than once on a root data entity.
+        The referenced file SHOULD also be listed in hasPart of the same
+        entity, and SHOULD validate against the profile's constraints
+        (SHACL) artifact."""@en ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes  schema:MediaObject .

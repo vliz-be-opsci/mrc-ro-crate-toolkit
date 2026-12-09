@@ -1,0 +1,308 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ns1: <https://www.wikidata.org/wiki/Property:> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://infra.mrc.vliz.be/id/deployment/20261010_USV_Gobelijn_Example01> a sosa:Deployment ;
+    rdfs:label "Example deployment 01: USV Gobelijn"@en ;
+    sosa:deployedOnPlatform <https://infra.mrc.vliz.be/id/platform/USV_Gobelijn> ;
+    sosa:deployedSystem <https://infra.mrc.vliz.be/id/sensor/AML_6XC_Multisonde_base> ;
+    sosa:endTime "2026-10-10T16:45:00+00:00"^^xsd:dateTime ;
+    sosa:startTime "2026-10-10T08:00:00+00:00"^^xsd:dateTime .
+
+<https://infra.mrc.vliz.be/id/platform/USV_Gobelijn> a <https://infra.mrc.vliz.be/ns/platform#USV>,
+        schema:Thing ;
+    rdfs:label "USV Gobelijn" ;
+    dcterms:description "Unmanned Surface Vehicle (USV) Gobelijn"@en ;
+    rdfs:comment "Physical dimensions: length 9 m; width 2.5 m; height 3 m; draught 0.6 m; dry weight 5000 kg. Endurance up to 25 days; maximum speed 12+ knots."@en ;
+    schema:model <https://infra.mrc.vliz.be/ns/platform#MarinerX> ;
+    schema:serialNumber "002" ;
+    ns1:P4136 "0-22000-0-7001000" ;
+    ns1:P587 "205124000" ;
+    ns1:P9737 "7001000" .
+
+<https://infra.mrc.vliz.be/id/sensor/AMLBaseProcedure> a sosa:Procedure ;
+    sosa:hasOutput <https://infra.mrc.vliz.be/profiles/AML_6XC_Multisonde#AML_6XC_Multisonde> .
+
+<https://infra.mrc.vliz.be/id/sensor/AML_X2_ProbeCT> a <https://infra.mrc.vliz.be/ns/sensor#AMLX2CT> ;
+    rdfs:label "AML X2 ProbeCT" ;
+    sosa:observes <https://infra.mrc.vliz.be/ns/parameter#SeaWaterElectricalConductivity>,
+        <https://infra.mrc.vliz.be/ns/parameter#SeaWaterTemperature>,
+        <https://infra.mrc.vliz.be/ns/parameter#WaterColumnSalinity> ;
+    schema:serialNumber "451459" .
+
+<https://infra.mrc.vliz.be/id/sensor/AML_X2_ProbeChlorBlue> a <https://infra.mrc.vliz.be/ns/sensor#AMLX2ChlorBlue> ;
+    rdfs:label "AML X2 ProbeChlorBlue" ;
+    sosa:observes <https://infra.mrc.vliz.be/ns/parameter#ChlorBlueConcentration> ;
+    schema:serialNumber "900475" .
+
+<https://infra.mrc.vliz.be/id/sensor/AML_X2_ProbePressure> a <https://infra.mrc.vliz.be/ns/sensor#AMLX2Pressure> ;
+    rdfs:label "AML X2 ProbePressure" ;
+    sosa:observes <https://infra.mrc.vliz.be/ns/parameter#SeaWaterPressure> ;
+    schema:serialNumber "309319" .
+
+<https://infra.mrc.vliz.be/id/sensor/AML_X2_ProbeTurbidity> a <https://infra.mrc.vliz.be/ns/sensor#AMLX2Turbidity> ;
+    rdfs:label "AML X2 ProbeTurbidity" ;
+    sosa:observes <https://infra.mrc.vliz.be/ns/parameter#SeaWaterTurbidity> ;
+    schema:serialNumber "900419" .
+
+<https://infra.mrc.vliz.be/id/sensor/BiosphericalInstruments_QSP2150A_AuxPAR> a <https://infra.mrc.vliz.be/ns/sensor#BiosphericalInstrumentsQSP2150A> ;
+    rdfs:label "BiosphericalInstruments QSP2150A AuxPAR" ;
+    sosa:observes <https://infra.mrc.vliz.be/ns/parameter#PARIrradiance> ;
+    schema:serialNumber "50390" .
+
+<https://infra.mrc.vliz.be/id/sensor/JFE_AROFT_ProbeDO2> a <https://infra.mrc.vliz.be/ns/sensor#JFEAROFTDO2> ;
+    rdfs:label "JFE AROFT ProbeDO2" ;
+    sosa:observes <https://infra.mrc.vliz.be/ns/parameter#SeaWaterDissolvedOxygenConcentration>,
+        <https://infra.mrc.vliz.be/ns/parameter#SeaWaterTemperature> ;
+    schema:serialNumber "0FNR015" .
+
+<https://infra.mrc.vliz.be/ns/platform#MarinerX> a schema:ProductModel ;
+    schema:manufacturer <https://infra.mrc.vliz.be/ns/platform#MaritimeRobotics> ;
+    schema:name "Mariner X" .
+
+<https://infra.mrc.vliz.be/ns/platform#MaritimeRobotics> a schema:Organization ;
+    schema:name "Maritime Robotics" .
+
+<https://infra.mrc.vliz.be/ns/platform#USV> rdfs:label "unmanned surface vehicle"@en ;
+    rdfs:comment "A programmed or remotely controlled self-propelled vessel operating on the surface of water bodies with no human occupants; includes saildrones."@en ;
+    rdfs:subClassOf sosa:Platform ;
+    skos:altLabel "USV"@en ;
+    skos:exactMatch <https://vocab.nerc.ac.uk/collection/L06/current/3B/> .
+
+<https://infra.mrc.vliz.be/ns/sensor#6XC> a schema:ProductModel ;
+    schema:manufacturer <https://infra.mrc.vliz.be/ns/sensor#AML> ;
+    schema:name "6 XC" .
+
+<https://infra.mrc.vliz.be/ns/sensor#AML6XC> rdfs:label "AML-6 XC multisonde"@en ;
+    rdfs:comment "The AML-6 XC is a highly configurable, multi-parameter oceanographic sonde designed to combine CTD (Conductivity, Temperature, and Depth) data with up to six simultaneously installed X2•Series sensors and additional external sensors for a total capacity of eight."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue <https://infra.mrc.vliz.be/ns/parameter#CTDSoundVelocity> ;
+            owl:onProperty sosa:observes ],
+        [ a owl:Restriction ;
+            owl:hasValue <https://infra.mrc.vliz.be/ns/parameter#WaterColumnSalinity> ;
+            owl:onProperty sosa:observes ],
+        [ a owl:Restriction ;
+            owl:hasValue <https://infra.mrc.vliz.be/ns/parameter#DepthBelowSeasurface> ;
+            owl:onProperty sosa:observes ],
+        [ a owl:Restriction ;
+            owl:hasValue <https://infra.mrc.vliz.be/ns/parameter#WaterColumnDensity> ;
+            owl:onProperty sosa:observes ],
+        sosa:Sensor,
+        schema:Thing ;
+    schema:model <https://infra.mrc.vliz.be/ns/sensor#6XC> .
+
+<https://infra.mrc.vliz.be/ns/sensor#AMLX2CT> rdfs:label "AML X2 CT Probe"@en ;
+    rdfs:comment "Conductivity and Temperature sensor"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue <https://infra.mrc.vliz.be/ns/parameter#SeaWaterElectricalConductivity> ;
+            owl:onProperty sosa:observes ],
+        [ a owl:Restriction ;
+            owl:hasValue <https://infra.mrc.vliz.be/ns/parameter#WaterColumnSalinity> ;
+            owl:onProperty sosa:observes ],
+        [ a owl:Restriction ;
+            owl:hasValue <https://infra.mrc.vliz.be/ns/parameter#SeaWaterTemperature> ;
+            owl:onProperty sosa:observes ],
+        sosa:Sensor,
+        schema:Thing ;
+    schema:model <https://infra.mrc.vliz.be/ns/sensor#X2> .
+
+<https://infra.mrc.vliz.be/ns/sensor#AMLX2ChlorBlue> rdfs:label "AML X2 Chlorophyll A&B Blue Excitation Fluorometer Probe"@en ;
+    rdfs:comment "Chlorophyll fluorescence measured by fluorometer sensor"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue <https://infra.mrc.vliz.be/ns/parameter#ChlorBlueConcentration> ;
+            owl:onProperty sosa:observes ],
+        sosa:Sensor,
+        schema:Thing ;
+    schema:model <https://infra.mrc.vliz.be/ns/sensor#X2> .
+
+<https://infra.mrc.vliz.be/ns/sensor#AMLX2Pressure> rdfs:label "AML X2 Pressure Probe"@en ;
+    rdfs:comment "Pressure sensor recording depth"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue <https://infra.mrc.vliz.be/ns/parameter#SeaWaterPressure> ;
+            owl:onProperty sosa:observes ],
+        sosa:Sensor,
+        schema:Thing ;
+    schema:model <https://infra.mrc.vliz.be/ns/sensor#X2> .
+
+<https://infra.mrc.vliz.be/ns/sensor#AMLX2Turbidity> rdfs:label "AML X2 Turbidity Probe"@en ;
+    rdfs:comment "Sea water turbidity sensor"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue <https://infra.mrc.vliz.be/ns/parameter#SeaWaterTurbidity> ;
+            owl:onProperty sosa:observes ],
+        sosa:Sensor,
+        schema:Thing ;
+    schema:model <https://infra.mrc.vliz.be/ns/sensor#X2> .
+
+<https://infra.mrc.vliz.be/ns/sensor#AROFT> a schema:ProductModel ;
+    schema:manufacturer <https://infra.mrc.vliz.be/ns/sensor#JFE> ;
+    schema:name "ARO-FT" .
+
+<https://infra.mrc.vliz.be/ns/sensor#BiosphericalInstruments> a schema:Organization ;
+    schema:name "Biospherical Instruments Inc." .
+
+<https://infra.mrc.vliz.be/ns/sensor#BiosphericalInstrumentsQSP2150A> rdfs:label "Biospherical Instruments QSP2150A Auxilliary PAR Probe"@en ;
+    rdfs:comment "Photosynthetically Active Radiation measured by PAR sensor"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue <https://infra.mrc.vliz.be/ns/parameter#PARIrradiance> ;
+            owl:onProperty sosa:observes ],
+        sosa:Sensor,
+        schema:Thing ;
+    schema:model <https://infra.mrc.vliz.be/ns/sensor#QSP2150A> .
+
+<https://infra.mrc.vliz.be/ns/sensor#JFE> a schema:Organization ;
+    schema:name "JFE Advantech Co., Ltd." .
+
+<https://infra.mrc.vliz.be/ns/sensor#JFEAROFTDO2> rdfs:label "JFE ARO-FT DO2 Probe"@en ;
+    rdfs:comment "Dissolved Oxygen and Temperature sensor"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue <https://infra.mrc.vliz.be/ns/parameter#SeaWaterDissolvedOxygenConcentration> ;
+            owl:onProperty sosa:observes ],
+        [ a owl:Restriction ;
+            owl:hasValue <https://infra.mrc.vliz.be/ns/parameter#SeaWaterTemperature> ;
+            owl:onProperty sosa:observes ],
+        sosa:Sensor,
+        schema:Thing ;
+    schema:model <https://infra.mrc.vliz.be/ns/sensor#AROFT> .
+
+<https://infra.mrc.vliz.be/ns/sensor#QSP2150A> a schema:ProductModel ;
+    schema:manufacturer <https://infra.mrc.vliz.be/ns/sensor#BiosphericalInstruments> ;
+    schema:name "QSP2150A" .
+
+<https://infra.mrc.vliz.be/profiles/AML_6XC_Multisonde#AML_6XC_Multisonde> a prof:Profile ;
+    dcterms:created "2026-11-12"^^xsd:date ;
+    dcterms:description "Profile describing the proprietary .aml text output (and the closely related .csv export) of the AML-6 XC Multisonde. A file consists of [Header], [SensorMetaData], [SensorData], [MeasurementMetadata] and [MeasurementData] sections and ends with a '>' character."@en ;
+    dcterms:subject <https://infra.mrc.vliz.be/id/sensor/AML_6XC_Multisonde_base> ;
+    dcterms:title "AML 6 XC Multisonde .aml file profile"@en ;
+    prof:hasResource <https://infra.mrc.vliz.be/profiles/AML_6XC_Multisonde#aml-rd-data-description>,
+        <https://infra.mrc.vliz.be/profiles/AML_6XC_Multisonde#aml-rd-example-aml>,
+        <https://infra.mrc.vliz.be/profiles/AML_6XC_Multisonde#aml-rd-example-csv>,
+        <https://infra.mrc.vliz.be/profiles/AML_6XC_Multisonde#aml-rd-file-structure>,
+        <https://infra.mrc.vliz.be/profiles/AML_6XC_Multisonde#aml-rd-sensitive-fields>,
+        <https://infra.mrc.vliz.be/profiles/AML_6XC_Multisonde#aml-rd-specification> .
+
+<https://infra.mrc.vliz.be/profiles/AML_6XC_Multisonde#aml-rd-data-description> a prof:ResourceDescriptor ;
+    dcterms:conformsTo <https://www.w3.org/TR/tabular-metadata/> ;
+    dcterms:description "Maps each [MeasurementData] column to NERC Vocabulary Server parameter terms (P01/P02/P07, via csvw:propertyUrl) and unit terms (P06, via schema:unitCode). Contained in the structure artifact."@en ;
+    dcterms:format <http://www.iana.org/assignments/media-types/text/turtle> ;
+    dcterms:title "Column to NERC vocabulary mapping"@en ;
+    prof:hasArtifact <https://infra.mrc.vliz.be/profiles/AML_6XC_Multisonde/AML_6XC_Multisonde.ttl> ;
+    prof:hasRole <http://www.w3.org/ns/dx/prof/role/mapping> .
+
+<https://infra.mrc.vliz.be/profiles/AML_6XC_Multisonde#aml-rd-example-aml> a prof:ResourceDescriptor ;
+    dcterms:format <http://www.iana.org/assignments/media-types/text/plain> ;
+    dcterms:title "Example .aml file"@en ;
+    prof:hasArtifact <https://infra.mrc.vliz.be/profiles/AML_6XC_Multisonde/example.aml> ;
+    prof:hasRole <http://www.w3.org/ns/dx/prof/role/example> .
+
+<https://infra.mrc.vliz.be/profiles/AML_6XC_Multisonde#aml-rd-example-csv> a prof:ResourceDescriptor ;
+    dcterms:format <http://www.iana.org/assignments/media-types/text/csv> ;
+    dcterms:title "Example .csv export"@en ;
+    prof:hasArtifact <https://infra.mrc.vliz.be/profiles/AML_6XC_Multisonde/example.csv> ;
+    prof:hasRole <http://www.w3.org/ns/dx/prof/role/example> .
+
+<https://infra.mrc.vliz.be/profiles/AML_6XC_Multisonde#aml-rd-file-structure> a prof:ResourceDescriptor ;
+    dcterms:conformsTo <https://www.w3.org/TR/tabular-metadata/> ;
+    dcterms:description "Machine-readable description of the .aml file: section order and markers, syntax per section, the .csv variant, and CSVW table schemas for [Header], [SensorData] and [MeasurementData]."@en ;
+    dcterms:format <http://www.iana.org/assignments/media-types/text/turtle> ;
+    dcterms:title "File structure description"@en ;
+    prof:hasArtifact <https://infra.mrc.vliz.be/profiles/AML_6XC_Multisonde/AML_6XC_Multisonde.ttl> ;
+    prof:hasRole <http://www.w3.org/ns/dx/prof/role/schema> .
+
+<https://infra.mrc.vliz.be/profiles/AML_6XC_Multisonde#aml-rd-sensitive-fields> a prof:ResourceDescriptor ;
+    dcterms:conformsTo <https://www.w3.org/TR/odrl-model/> ;
+    dcterms:description "ODRL policy listing the header keys (Wi-Fi credentials, network addresses, ...) that must be deleted or anonymised before the file is shared or ingested. Contained in the structure artifact."@en ;
+    dcterms:format <http://www.iana.org/assignments/media-types/text/turtle> ;
+    dcterms:title "Sensitive [Header] fields to filter"@en ;
+    prof:hasArtifact <https://infra.mrc.vliz.be/profiles/AML_6XC_Multisonde/AML_6XC_Multisonde.ttl> ;
+    prof:hasRole <http://www.w3.org/ns/dx/prof/role/constraints> .
+
+<https://infra.mrc.vliz.be/profiles/AML_6XC_Multisonde#aml-rd-specification> a prof:ResourceDescriptor ;
+    dcterms:description "Prose description of the AML file layout, sections and measurement columns."@en ;
+    dcterms:format <http://www.iana.org/assignments/media-types/text/markdown> ;
+    dcterms:title "Human-readable specification"@en ;
+    prof:hasArtifact <https://infra.mrc.vliz.be/profiles/AML_6XC_Multisonde/aml-6xc-spec.md> ;
+    prof:hasRole <http://www.w3.org/ns/dx/prof/role/specification> .
+
+<https://infra.mrc.vliz.be/id/sensor/AML_6XC_Multisonde_base> a <https://infra.mrc.vliz.be/ns/sensor#AML6XC> ;
+    rdfs:label "AML 6XC base setup" ;
+    dcterms:comment "This is the mrc base setup for the AML 6XC which houses 6 sensor ports and 2 auxilliary."@en ;
+    sosa:hasSubSystem <https://infra.mrc.vliz.be/id/sensor/AML_X2_ProbeCT>,
+        <https://infra.mrc.vliz.be/id/sensor/AML_X2_ProbeChlorBlue>,
+        <https://infra.mrc.vliz.be/id/sensor/AML_X2_ProbePressure>,
+        <https://infra.mrc.vliz.be/id/sensor/AML_X2_ProbeTurbidity>,
+        <https://infra.mrc.vliz.be/id/sensor/BiosphericalInstruments_QSP2150A_AuxPAR>,
+        <https://infra.mrc.vliz.be/id/sensor/JFE_AROFT_ProbeDO2> ;
+    sosa:implements <https://infra.mrc.vliz.be/id/sensor/AMLBaseProcedure> ;
+    sosa:observes <https://infra.mrc.vliz.be/ns/parameter#CTDSoundVelocity>,
+        <https://infra.mrc.vliz.be/ns/parameter#DepthBelowSeasurface>,
+        <https://infra.mrc.vliz.be/ns/parameter#WaterColumnDensity>,
+        <https://infra.mrc.vliz.be/ns/parameter#WaterColumnSalinity> ;
+    schema:serialNumber "A60158" .
+
+<https://infra.mrc.vliz.be/ns/parameter#CTDSoundVelocity> a sosa:Property ;
+    rdfs:label "Sound Velocity in the water body by CTD Parameter"@en ;
+    skos:broader <http://qudt.org/vocab/quantitykind/Speed> ;
+    skos:exactMatch <https://vocab.nerc.ac.uk/collection/P01/current/SVELCT01/> .
+
+<https://infra.mrc.vliz.be/ns/parameter#ChlorBlueConcentration> a sosa:Property ;
+    rdfs:label "Blue Excitation derived Chlorophyll Concentration Parameter"@en ;
+    skos:broader <http://qudt.org/vocab/quantitykind/Concentration> ;
+    skos:exactMatch <http://vocab.nerc.ac.uk/collection/P02/current/CPWC/> .
+
+<https://infra.mrc.vliz.be/ns/parameter#DepthBelowSeasurface> a sosa:Property ;
+    rdfs:label "The distance of a sensor or sampling point below the sea surface"@en ;
+    skos:broader <http://qudt.org/vocab/quantitykind/Depth> ;
+    skos:exactMatch <https://vocab.nerc.ac.uk/collection/P01/current/ADEPZZ01/> .
+
+<https://infra.mrc.vliz.be/ns/parameter#PARIrradiance> a sosa:Property ;
+    rdfs:label "PAR irradiance Parameter"@en ;
+    skos:broader <http://qudt.org/vocab/quantitykind/PhotosyntheticPhotonFluxDensity> .
+
+<https://infra.mrc.vliz.be/ns/parameter#SeaWaterDissolvedOxygenConcentration> a sosa:Property ;
+    rdfs:label "Concentration of dissolved oxygen in sea water"@en ;
+    skos:broader <http://qudt.org/vocab/quantitykind/Concentration> ;
+    skos:exactMatch <https://vocab.nerc.ac.uk/collection/P01/current/DOXYZZXX/> .
+
+<https://infra.mrc.vliz.be/ns/parameter#SeaWaterElectricalConductivity> a sosa:Property ;
+    rdfs:label "Sea Water Electrical Conductivity Parameter"@en ;
+    skos:broader <http://qudt.org/vocab/quantitykind/ElectricConductivity> ;
+    skos:exactMatch <https://vocab.nerc.ac.uk/collection/P01/current/CNDCST01/> .
+
+<https://infra.mrc.vliz.be/ns/parameter#SeaWaterPressure> a sosa:Property ;
+    rdfs:label "Sea Water Pressure Parameter"@en ;
+    skos:broader <http://qudt.org/vocab/quantitykind/Pressure> ;
+    skos:exactMatch <https://vocab.nerc.ac.uk/collection/P01/current/PRESPR01/> .
+
+<https://infra.mrc.vliz.be/ns/parameter#SeaWaterTurbidity> a sosa:Property ;
+    rdfs:label "Sea Water Turbidity Parameter"@en ;
+    skos:broader <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+    skos:exactMatch <https://vocab.nerc.ac.uk/collection/P02/current/TSED/> .
+
+<https://infra.mrc.vliz.be/ns/parameter#WaterColumnDensity> a sosa:Property ;
+    rdfs:label "Density of the water column"@en ;
+    skos:broader <http://qudt.org/vocab/quantitykind/Density> ;
+    skos:exactMatch <https://vocab.nerc.ac.uk/collection/P02/current/SIGT/> .
+
+<https://infra.mrc.vliz.be/ns/sensor#AML> a schema:Organization ;
+    schema:name "AML Oceanographic" .
+
+<https://infra.mrc.vliz.be/ns/parameter#SeaWaterTemperature> a sosa:Property ;
+    rdfs:label "Sea Water Temperature Parameter"@en ;
+    skos:broader <http://qudt.org/vocab/quantitykind/Temperature> ;
+    skos:exactMatch <https://vocab.nerc.ac.uk/collection/P01/current/TEMPST01/> .
+
+<https://infra.mrc.vliz.be/ns/parameter#WaterColumnSalinity> a sosa:Property ;
+    rdfs:label "Water Column Salinity Parameter"@en ;
+    skos:broader <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+    skos:exactMatch <https://vocab.nerc.ac.uk/collection/P02/current/PSAL/> .
+
+<https://infra.mrc.vliz.be/ns/sensor#X2> a schema:ProductModel ;
+    schema:manufacturer <https://infra.mrc.vliz.be/ns/sensor#AML> ;
+    schema:name "X2" .
+

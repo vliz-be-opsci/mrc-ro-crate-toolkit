@@ -1,0 +1,177 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.3/context",
+    "https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/0.1/context",
+    {
+      "sosa": "http://www.w3.org/ns/sosa/",
+      "prov": "http://www.w3.org/ns/prov#",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd": "http://www.w3.org/2001/XMLSchema#",
+      "ObservationCollection": "sosa:ObservationCollection",
+      "System": "sosa:System",
+      "Sensor": "sosa:Sensor",
+      "Deployment": "sosa:Deployment",
+      "Platform": "sosa:Platform",
+      "Procedure": "sosa:Procedure",
+      "madeBySystem": "sosa:madeBySystem",
+      "usedProcedure": "sosa:usedProcedure",
+      "wasGeneratedBy": "prov:wasGeneratedBy",
+      "label": "rdfs:label",
+      "startTime": {
+        "@id": "sosa:startTime",
+        "@type": "xsd:dateTime"
+      },
+      "endTime": {
+        "@id": "sosa:endTime",
+        "@type": "xsd:dateTime"
+      },
+      "deployedOnPlatform": "sosa:deployedOnPlatform",
+      "deployedSystem": "sosa:deployedSystem",
+      "hasClosureGraph": "https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/vocab#hasClosureGraph"
+    }
+  ],
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/0.1"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "Deployment example: Example deployment 01: USV Gobelijn",
+      "description": "Example crate packaging an observation collection together with a closure graph.",
+      "wasGeneratedBy": {
+        "@id": "https://infra.mrc.vliz.be/id/deployment/20261010_USV_Gobelijn_Example01"
+      },
+      "datePublished": "2026-10-25",
+      "publisher": {
+        "@id": "https://ror.org/0496vr396"
+      },
+      "spatialCoverage": {
+        "@id": "#survey-area"
+      },
+      "temporalCoverage": "2026-10-10T08:00:00Z/2026-10-10T16:45:00Z",
+      "conformsTo": {
+        "@id": "https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/0.1"
+      },
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "hasPart": [
+        {
+          "@id": "observations.csv"
+        },
+        {
+          "@id": "closure.ttl"
+        }
+      ],
+      "hasClosureGraph": {
+        "@id": "closure.ttl"
+      }
+    },
+    {
+      "@id": "https://infra.mrc.vliz.be/id/deployment/20261010_USV_Gobelijn_Example01",
+      "@type": "Deployment",
+      "label": {
+        "@value": "Example deployment 01: USV Gobelijn",
+        "@language": "en"
+      },
+      "startTime": "2026-10-10T08:00:00Z",
+      "endTime": "2026-10-10T16:45:00Z",
+      "deployedOnPlatform": {
+        "@id": "https://infra.mrc.vliz.be/id/platform/USV_Gobelijn"
+      },
+      "deployedSystem": {
+        "@id": "https://infra.mrc.vliz.be/id/sensor/AML_6XC_Multisonde_base"
+      }
+    },
+    {
+      "@id": "https://infra.mrc.vliz.be/id/platform/USV_Gobelijn",
+      "@type": "Platform",
+      "name": "USV Gobelijn"
+    },
+    {
+      "@id": "https://ror.org/0496vr396",
+      "@type": "Organization",
+      "name": "Flanders Marine Institute (VLIZ)"
+    },
+    {
+      "@id": "#survey-area",
+      "@type": "Place",
+      "geo": {
+        "@id": "#survey-area-geometry"
+      }
+    },
+    {
+      "@id": "#survey-area-geometry",
+      "@type": "GeoShape",
+      "box": "51.0 2.0 53.0 4.0"
+    },
+    {
+      "@id": "https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/0.1",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "VLIZ MRC RO Crate Profile",
+      "version": "0.1.0"
+    },
+    {
+      "@id": "https://infra.mrc.vliz.be/id/sensor/AML_6XC_Multisonde_base",
+      "@type": [
+        "http://www.w3.org/ns/sosa/Sensor",
+        "System"
+      ],
+      "name": "AML 6XC base setup"
+    },
+    {
+      "@id": "https://infra.mrc.vliz.be/id/sensor/AMLBaseProcedure",
+      "@type": "Procedure",
+      "name": "AML 6XC base setup procedure"
+    },
+    {
+      "@id": "observations.csv",
+      "@type": [
+        "File",
+        "Dataset",
+        "ObservationCollection"
+      ],
+      "name": "AML 6XC base setup observation collection",
+      "description": "Observations collected by AML 6XC base setup during this deployment.",
+      "encodingFormat": "text/csv",
+      "conformsTo": {
+        "@id": "https://infra.mrc.vliz.be/profiles/AML_6XC_Multisonde#AML_6XC_Multisonde"
+      },
+      "madeBySystem": {
+        "@id": "https://infra.mrc.vliz.be/id/sensor/AML_6XC_Multisonde_base"
+      },
+      "usedProcedure": {
+        "@id": "https://infra.mrc.vliz.be/id/sensor/AMLBaseProcedure"
+      }
+    },
+    {
+      "@id": "closure.ttl",
+      "@type": [
+        "File",
+        "RdfDataset"
+      ],
+      "name": "Closure graph",
+      "description": "Definitions of the https://infra.mrc.vliz.be/ sensors, procedures, and parameters referenced in this crate.",
+      "encodingFormat": "text/turtle"
+    },
+    {
+      "@id": "https://infra.mrc.vliz.be/profiles/AML_6XC_Multisonde#AML_6XC_Multisonde",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "AML 6XC base setup profile"
+    }
+  ]
+}

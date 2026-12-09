@@ -1,0 +1,23 @@
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix mrcprof: <https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/> .
+@prefix : <https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/vocab#> .
+
+mrcprof:vocab a owl:Ontology ;
+    rdfs:label "MRCO profile vocabulary"@en ;
+    owl:versionIRI mrcprof:0.1\/vocab ;
+    owl:versionInfo "0.1" .
+
+
+:ClosureGraph a prof:ResourceRole, owl:NamedIndividual ;
+    # fix namespace
+    rdfs:isDefinedBy mrcprof:vocab ;
+    skos:prefLabel "closure graph"@en ;
+    skos:definition """RDF file containing all resources of the namespace
+        https://infra.mrc.vliz.be/ referenced by a crate."""@en ;
+    skos:scopeNote """A crate MAY contain at most one closure graph.
+        If present, it SHOULD validate against the profile's
+        constraints (SHACL) artifact."""@en .
+    .

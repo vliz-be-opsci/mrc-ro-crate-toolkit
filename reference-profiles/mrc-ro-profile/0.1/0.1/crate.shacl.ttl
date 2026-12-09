@@ -1,0 +1,169 @@
+@base <https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/> .
+@prefix me: <https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/> .
+
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix dcat:   <http://www.w3.org/ns/dcat#> .
+@prefix sosa:   <http://www.w3.org/ns/sosa/> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix prof:   <http://www.w3.org/ns/dx/prof/> .
+@prefix schema: <https://schema.org/> .
+
+
+me:CrateShapesGraph
+    a owl:Ontology ;
+    owl:imports <http://www.w3.org/ns/sosa/2023/> ;
+    sh:declare [
+        sh:prefix "sosa" ;
+        sh:namespace "http://www.w3.org/ns/sosa/"^^xsd:anyURI ;
+    ] .
+
+# ===========================================================================
+# RO-Crate constraints
+# ===========================================================================
+
+# The metadata descriptor is the schema:CreativeWork whose @id is
+# ro-crate-metadata.json (resolved against the crate base, so we match the end of the IRI).
+me:MetadataDescriptorShape a sh:NodeShape ;
+    sh:targetClass schema:CreativeWork ;
+    sh:or (
+        [ sh:not [ sh:pattern "(^|/)ro-crate-metadata\\.json$" ] ]   # not the descriptor -> no constraints
+        [ sh:node me:DescriptorRulesShape ]                          # the descriptor -> apply rules
+    ) ;
+    sh:message "The metadata descriptor (ro-crate-metadata.json) must have exactly one schema:about, pointing to a root schema:Dataset that satisfies me:RootDatasetShape." .
+
+# schema:CreativeWork  --about-->  schema:Dataset   (applies to the descriptor only)
+me:DescriptorRulesShape a sh:NodeShape ;
+    sh:property [
+        sh:path schema:about ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class schema:Dataset ;
+        sh:node me:RootDatasetShape       # the root, and only the root, gets these rules
+    ] .
+
+# Root schema:Dataset. No target of its own: it is reached only via the descriptor's schema:about.
+me:RootDatasetShape a sh:NodeShape ;
+    # --schema:publisher--> schema:Organization
+    sh:property [
+        sh:path schema:publisher ;
+        sh:class schema:Organization ;
+        sh:message "schema:publisher of the root must be a schema:Organization entity."
+    ] ;
+
+    # --hasPart--> the observation collection
+    # The root may have other parts (files, datasets), so this is a *qualified*
+    # constraint: at least one part must be a sosa:ObservationCollection.
+    sh:property [
+        sh:path schema:hasPart ;
+        sh:qualifiedValueShape [ sh:class sosa:ObservationCollection ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:message "The root must have at least one schema:hasPart that is a sosa:ObservationCollection."
+    ] ;
+
+    # --dct:conformsTo--> profile:Profile
+    sh:property [
+        sh:path dct:conformsTo ;
+        sh:minCount 1 ;
+        sh:class prof:Profile ;
+        sh:message "dct:conformsTo must point to at least one prof:Profile entity."
+    ] ;
+
+    # --prov:wasGeneratedBy--> sosa:Deployment
+    sh:property [
+        sh:path prov:wasGeneratedBy ;
+        sh:minCount 1 ;
+        sh:class sosa:Deployment ;
+        sh:message "The root dataset must have at least one prov:wasGeneratedBy value that is a sosa:Deployment."
+    ] ;
+    sh:node me:DatasetShape .
+
+me:DatasetShape a sh:NodeShape ;
+    # --schema:spatialCoverage--> schema:Place
+    sh:property [
+        sh:path schema:spatialCoverage ;
+        sh:class schema:Place ;
+        sh:message "schema:spatialCoverage of the root must be a schema:Place entity."
+    ] ;
+
+    # --schema:temporalCoverage--> DateTime (typed literal, or ISO 8601 date/time/interval string,
+    #   which is how RO-Crate JSON-LD normally carries it)
+    sh:property [
+        sh:path schema:temporalCoverage ;
+        sh:or (
+            [ sh:datatype xsd:dateTime ]
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:string ;
+              sh:pattern "^\\d{4}(-\\d{2}(-\\d{2}(T[0-9:.]+(Z|[+-]\\d{2}:\\d{2})?)?)?)?(/\\d{4}(-\\d{2}(-\\d{2}(T[0-9:.]+(Z|[+-]\\d{2}:\\d{2})?)?)?)?)?$" ]
+        ) ;
+        sh:message "schema:temporalCoverage must be an xsd:dateTime/xsd:date or an ISO 8601 date, date-time or interval string."
+    ] .
+
+
+# schema:Place --geo--> schema:GeoShape | schema:GeoCoordinates
+me:PlaceShape a sh:NodeShape ;
+    sh:targetClass schema:Place ;
+    sh:property [
+        sh:path schema:geo ;
+        sh:or (
+            [ sh:class schema:GeoShape ]
+            [ sh:class schema:GeoCoordinates ]
+        ) ;
+        sh:message "schema:geo of a schema:Place must be a schema:GeoShape or schema:GeoCoordinates entity."
+    ] .
+
+me:ObservationCollectionShape a sh:NodeShape ;
+    sh:targetClass sosa:ObservationCollection ;
+    sh:node me:ExecutionCollectionShape ;      # rdfs:subClassOf sosa:ExecutionCollection
+    sh:node me:DatasetShape ;
+    # A collection must also be typed as a Dataset or MediaObject.
+    sh:property [ sh:path rdf:type ;
+                  sh:qualifiedValueShape [ sh:in ( schema:Dataset schema:MediaObject ) ] ;
+                  sh:qualifiedMinCount 1 ;
+                  sh:message "A sosa:ObservationCollection in the crate must also be typed schema:Dataset or schema:MediaObject." ] ;
+
+    # --dct:conformsTo--> profile:Profile
+    sh:property [
+        sh:path dct:conformsTo ;
+        sh:minCount 1 ;
+        sh:class prof:Profile ;
+        sh:message "dct:conformsTo must point to at least one prof:Profile entity."
+    ] ;
+
+    # --sosa:madeBySystem--> sosa:System
+    sh:property [
+        sh:path sosa:madeBySystem ;
+        sh:class sosa:System ;
+        sh:minCount 1 ;
+        sh:message "sosa:madeBySystem must point to a sosa:System entity."
+    ] .
+
+# ===========================================================================
+# SOSA Constraints
+# ===========================================================================
+
+sosa:Observation           rdfs:subClassOf sosa:Execution .
+sosa:ObservationCollection rdfs:subClassOf sosa:ExecutionCollection .
+sosa:Sensor rdfs:subClassOf sosa:System .
+
+# sosa:ExecutionCollection --usedProcedure--> sosa:Procedure
+me:ExecutionCollectionShape a sh:NodeShape ;
+    sh:targetClass sosa:ExecutionCollection ;
+    sh:property [
+        sh:path sosa:usedProcedure ;
+        sh:class sosa:Procedure ;
+        sh:message "sosa:usedProcedure of an ExecutionCollection must be a sosa:Procedure entity."
+    ] .
+
+# sosa:Execution --usedProcedure--> sosa:Procedure
+me:ExecutionShape a sh:NodeShape ;
+    sh:targetClass sosa:Execution ;
+    sh:property [
+        sh:path sosa:usedProcedure ;
+        sh:class sosa:Procedure ;
+        sh:message "sosa:usedProcedure of an Execution must be a sosa:Procedure entity."
+    ] .
