@@ -1,4 +1,4 @@
-"""Build provenance-preserving `.rete` datasets from RO-Crates."""
+"""Build `.rete` datasets from RO-Crates."""
 
 from .crate_to_rete import CrateBuilder, build_crate
 

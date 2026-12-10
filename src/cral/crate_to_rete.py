@@ -1,4 +1,4 @@
-"""Convert local RO-Crates into provenance-preserving `.rete` files."""
+"""Convert local RO-Crates into `.rete` files."""
 
 from __future__ import annotations
 
@@ -156,7 +156,9 @@ class CrateBuilder:
     """Build `.rete` datasets from an RO-Crate directory.
 
     Context document URLs can be mapped to local JSON files or context
-    documents. Other context URLs are fetched by PyLD when needed.
+    documents. Other context URLs are fetched by PyLD when needed. By default,
+    source and input named graphs are merged into the default graph; set
+    ``create_named_graphs`` to ``True`` to preserve them.
     """
 
     def __init__(
@@ -164,12 +166,14 @@ class CrateBuilder:
         *,
         contexts: Mapping[str, ContextSource] | None = None,
         card_queries: Mapping[str, str] | None = None,
+        create_named_graphs: bool = False,
     ) -> None:
         self._context_loader = JsonLdContextLoader(contexts)
         self._uses_default_card_queries = card_queries is None
         self._card_queries = dict(
             DEFAULT_CARD_QUERIES if card_queries is None else card_queries
         )
+        self._create_named_graphs = create_named_graphs
 
     def build(self, crate_root: Path, output_path: Path) -> Path:
         """Convert *crate_root* and write the resulting `.rete` file."""
@@ -194,7 +198,14 @@ class CrateBuilder:
 
         crate_root_iri = _crate_root_iri(metadata, metadata_path)
         card = self._dataset_card(store, crate_root.name, crate_root_iri)
-        nquads = store.dump(format=RdfFormat.N_QUADS).decode("utf-8")
+        output_store = store
+        if not self._create_named_graphs:
+            output_store = Store()
+            for quad in store:
+                output_store.add(
+                    Quad(quad.subject, quad.predicate, quad.object, DefaultGraph())
+                )
+        nquads = output_store.dump(format=RdfFormat.N_QUADS).decode("utf-8")
         builder = rete.Builder().add(nquads, "nq").card(**card).derive_card()
         output_path.parent.mkdir(parents=True, exist_ok=True)
         builder.export(str(output_path))
@@ -362,8 +373,11 @@ def build_crate(
     *,
     contexts: Mapping[str, ContextSource] | None = None,
     card_queries: Mapping[str, str] | None = None,
+    create_named_graphs: bool = False,
 ) -> Path:
-    """Convenience function to convert an RO-Crate to a `.rete` file."""
-    return CrateBuilder(contexts=contexts, card_queries=card_queries).build(
-        crate_root, output_path
-    )
+    """Convert an RO-Crate to a `.rete` file."""
+    return CrateBuilder(
+        contexts=contexts,
+        card_queries=card_queries,
+        create_named_graphs=create_named_graphs,
+    ).build(crate_root, output_path)
