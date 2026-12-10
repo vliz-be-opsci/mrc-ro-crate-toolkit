@@ -1,7 +1,7 @@
 [project]
-name = "cral"
+name = "mrc-ro-crate-toolkit"
 version = "0.0.1"
-description = "ro-CRate Access Layer"
+description = "Toolkit for building RDF datasets from MRC RO-Crates"
 readme = "README.md"
 authors = [
     { name = "Gertjan Bisschop", email = "gertjanbisschop@gmail.com" }
@@ -23,6 +23,9 @@ dev = [
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cral"]
 
 
 [tool.ruff]

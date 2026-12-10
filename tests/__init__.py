@@ -1,1 +1,1 @@
-"""Tests for the RO-Crate Access Layer (Cral)."""
+"""Tests for the MRC RO-Crate Toolkit."""

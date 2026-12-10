@@ -1,8 +1,8 @@
-## CRAL
+## MRC RO-Crate Toolkit
 
-CRAL converts an RO-Crate directory into an immutable `.rete` RDF dataset. It
-always reads `ro-crate-metadata.json` first, then includes referenced local RDF
-resources it recognizes by `encodingFormat`, `dcterms:format`, or file
+MRC RO-Crate Toolkit converts an RO-Crate directory into an immutable `.rete`
+RDF dataset. It always reads `ro-crate-metadata.json` first, then includes
+referenced local RDF resources it recognizes by `encodingFormat`, `dcterms:format`, or file
 extension, including from nested RO-Crate metadata. Non-RDF payloads such as
 CSV files are ignored. Each source gets a deterministic named graph
 (`urn:cral:source:<crate-relative-path>`); named graphs already present in TriG
